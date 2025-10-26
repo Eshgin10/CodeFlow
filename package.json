@@ -3,14 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://eshgin10.github.io/saas-landing-page",
+  "homepage": "https://eshgin10.github.io/CodeFlow",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist -o codeflow"
   },
   "dependencies": {
     "ogl": "^1.0.11",
