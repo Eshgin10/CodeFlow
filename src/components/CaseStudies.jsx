@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen01, FileCode01, RefreshCw01, ShieldTick, XClose } from '@untitledui/icons'
+import { ArrowRight, BookOpen01, CheckCircle, FileCode01, RefreshCw01, ShieldTick, XClose } from '@untitledui/icons'
 import { useRef, useState } from 'react'
 import './CaseStudies.css'
 
@@ -36,10 +36,16 @@ const examples = [
     title: 'API docs in sync',
     summary: 'Fix an outdated TypeScript example.',
     art: (
-      <span className="case-doc">
-        <span><BookOpen01 size={24} />Quickstart</span>
-        <span>upload(file, options)</span>
-        <RefreshCw01 size={46} />
+      <span className="case-sync">
+        <span className="case-sync-source">
+          <span><FileCode01 size={19} />upload.ts</span>
+          <code>upload(file, <b>options</b>)</code>
+        </span>
+        <span className="case-sync-guide">
+          <span><BookOpen01 size={19} />API docs<CheckCircle size={18} /></span>
+          <code>{'{ compress: true }'}</code>
+        </span>
+        <RefreshCw01 size={42} />
       </span>
     ),
     problem: 'A release changes the upload function to take an options object. The quickstart still passes a boolean, so its example fails to compile.',
