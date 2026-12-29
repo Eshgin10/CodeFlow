@@ -5,30 +5,36 @@ const clamp = x => Math.max(0, Math.min(1, x))
 const smooth = x => x * x * (3 - 2 * x)
 const mix = (a, b, t) => a + (b - a) * t
 
-// Scrolling advances the orbit while elapsed time keeps it moving at rest.
+// Cross the page in the whitespace above each section. All waypoints are
+// measured in document coordinates so scrolling back retraces the same arcs.
 function route() {
   const slot = document.querySelector('.guide-slot').getBoundingClientRect()
   const w = document.documentElement.clientWidth, h = window.innerHeight
   const start = slot.top + window.scrollY + slot.width / 2
-  const stops = [...document.querySelectorAll('.App > section:not(#home)')]
-    .map(el => el.getBoundingClientRect().top + window.scrollY + 58)
-  const scale = Math.min(154, Math.max(78, w * .13), h * .29)
-  return (scroll, time) => {
+  const altitude = h * .42
+  const stops = [0, ...Array.from(document.querySelectorAll('.App > section:not(#home)'),
+    section => section.getBoundingClientRect().top + window.scrollY + 58 - altitude
+  ).filter(y => y > 0)]
+  const end = document.documentElement.scrollHeight - h
+  const scale = Math.min(140, Math.max(70, w * .11), h * .26)
+  const reach = Math.min(w * .43, w / 2 - scale / 2 - 6)
+
+  return scroll => {
+    const next = stops.findIndex(y => y > scroll)
+    const i = next < 0 ? stops.length - 1 : next - 1
+    const from = stops[i], to = stops[i + 1] ?? Math.max(end, from + 1)
+    const t = clamp((scroll - from) / (to - from))
+    const side = i % 2 ? -1 : 1
     const launch = smooth(clamp(scroll / Math.min(h * .42, 320)))
-    const phase = time * .52 + scroll / Math.max(300, h * .66)
-    const sweep = .82 * Math.sin(phase) + .18 * Math.sin(phase * 2.3)
-    const lift = .68 * Math.sin(phase * 2 - .9) + .32 * Math.sin(time * .65)
-    const x = w / 2 + mix(Math.min(78, w * .12), w * .39, launch) * sweep
-    const depth = .86 + .14 * Math.cos(phase * 1.4)
-    const size = mix(slot.width, scale * depth, launch)
-    const index = stops.findIndex(top => top > scroll + h * .2)
-    const stop = index < 0 ? stops.length : index + 1
-    const heading = stops[stop - 1] - scroll
-    const visit = smooth(clamp(1 - Math.abs(heading / h - .47) / .25))
-    // Glide through the space above each heading without stopping the lateral sweep.
-    const altitude = mix(h * (.49 + .32 * lift), heading, visit)
-    const y = mix(start + Math.sin(time * 1.45) * 7 - Math.min(scroll * .65, 92), altitude, launch)
-    return [x, Math.max(size * .5, y), size, mix(1, visit, launch), launch < .5 ? 0 : stop]
+    // The final half-arc parks the guide near the edge beside the footer.
+    const angle = Math.PI * t * (next < 0 ? .5 : 1)
+    const sweep = Math.sin(angle)
+    const x = w / 2 + side * reach * sweep
+    const y = mix(start, altitude - h * .16 * Math.sin(2 * angle) + h * .07 * sweep, launch)
+    const size = mix(slot.width, scale * (.78 + .22 * sweep), launch)
+    const stop = next >= 0 && t > .5 ? next : i
+    const greeting = 1 - smooth(clamp(Math.abs(scroll - stops[stop]) / Math.min(220, (to - from) * .45)))
+    return { x, y, size, greeting, stop }
   }
 }
 
@@ -38,46 +44,60 @@ export default function Guide() {
     const el = ref.current
     const canvas = el.querySelector('canvas')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    let model, frame, path, previousX, lastTime, lastPaint = -Infinity, speed = 0, dead = false
-    const measure = () => { path = route() }
-    const observer = new ResizeObserver(measure)
-    document.querySelectorAll('.App > section,.guide-slot').forEach(section => observer.observe(section))
-    window.addEventListener('resize', measure)
+    let model, frame, path, lastTime, dead = false
+    let progress = window.scrollY, bank = 0
 
-    let progress = window.scrollY, time = 0
+    function schedule() {
+      if (!motion.matches && !frame) frame = requestAnimationFrame(tick)
+    }
+    function measure() {
+      path = route()
+      schedule()
+    }
     function tick(now) {
-      const dt = Math.max(.001, Math.min(.08, (now - (lastTime ?? now)) / 1000))
-      time += dt
-      progress = mix(progress, window.scrollY, 1 - Math.exp(-dt * 7))
-      const [x,y,size,greeting,stop] = path(progress, time)
-      const target = Math.max(-1, Math.min(1, (x - (previousX ?? x)) / (dt * window.innerWidth * .28)))
-      speed = mix(speed, target, 1 - Math.exp(-dt * 8))
-      previousX = x
-      lastTime = now
+      frame = null
+      const dt = Math.max(.001, Math.min(.05, (now - (lastTime ?? now - 16)) / 1000))
+      const target = Math.max(0, window.scrollY)
+      const previousX = path(progress).x
+      progress = mix(progress, target, 1 - Math.exp(-dt * 18))
+      if (Math.abs(target - progress) < .35) progress = target
+      const { x, y, size, greeting, stop } = path(progress)
+      const velocity = (x - previousX) / (dt * window.innerWidth)
+      bank = mix(bank, Math.tanh(velocity), 1 - Math.exp(-dt * 16))
+      if (progress === target && Math.abs(bank) < .01) bank = 0
       el.style.transform = `translate3d(${x-110}px,${y-110}px,0) scale(${size/220})`
-      if (model && now - lastPaint >= 32 && y > -size) {
-        model.pose(time, speed, greeting, stop)
+      if (model) {
+        model.pose(progress / 420, bank, greeting, stop)
         el.classList.add('rendered')
-        lastPaint = now
       }
-      frame = requestAnimationFrame(tick)
+      lastTime = now
+      if (progress !== target || bank) schedule()
+      else lastTime = null
     }
     function reset() {
       cancelAnimationFrame(frame)
+      frame = lastTime = null
+      progress = window.scrollY
+      bank = 0
       if (motion.matches) return
       measure()
-      frame = requestAnimationFrame(tick)
       if (!model) import('./guideModel').then(({ createGuide }) => {
         if (dead || model || motion.matches) return
         model = createGuide(canvas)
+        schedule()
       }).catch(() => { /* Keep the pre-rendered guide on devices without WebGL. */ })
     }
+    const observer = new ResizeObserver(measure)
+    document.querySelectorAll('.App > section,.guide-slot,.footer').forEach(section => observer.observe(section))
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', schedule, { passive: true })
     reset()
     motion.addEventListener('change', reset)
     return () => {
       dead = true
       observer.disconnect()
       window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', schedule)
       motion.removeEventListener('change', reset)
       cancelAnimationFrame(frame)
       model?.dispose()

@@ -90,12 +90,11 @@ export function createGuide(canvas) {
       bot.rotation.set(-.04 + .04 * sway, .58 * speed, -speed * .27)
       head.rotation.set(.04 * Math.sin(t * 2), .095 * Math.sin(t * 1.3), .09 * Math.cos(t * 1.6))
       stalk.rotation.z = .24 + .13 * sway
-      const blink = Math.min(1, .075 + Math.abs((t + 1.3) % 4.1 - 2.05) * 9)
       const happy = (stop === 3 || stop === 5) && greeting > .72
       eyes.forEach((eye, i) => {
         eye.visible = !happy
         happyEyes[i].visible = happy
-        eye.scale.y = stop === 2 && i === 1 ? Math.min(blink, 1 - .92 * greeting ** 5) : blink
+        eye.scale.y = stop === 2 && i === 1 ? 1 - .92 * greeting ** 5 : 1
       })
       const wave = greeting * (1.33 + .23 * Math.sin(t * 6))
       arms[0].rotation.z = -.43 - .1 * sway - Math.abs(speed) * .5 - (stop % 2 || happy ? wave : 0)
