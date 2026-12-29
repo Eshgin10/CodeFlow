@@ -23,8 +23,8 @@ function Suggestion() {
 }
 
 const sources = [
-  ['TS', '#6daeff', 36, 44], ['JS', '#ffe184', 36, 156],
-  ['{}', '#68e2cb', 444, 44], ['#', '#c4afff', 444, 156]
+  ['TS', '#6daeff', 36, 44], ['JS', '#b3d6ff', 36, 156],
+  ['{}', '#70caff', 444, 44], ['#', '#e0ecff', 444, 156]
 ]
 
 function Documentation() {

@@ -1,11 +1,11 @@
 .cf-features {
-  background: #0c0e12;
+  background: white;
   padding: 80px clamp(16px,4vw,48px);
-  color: #fafbff;
+  color: #102650;
   text-align: center;
 }
 .cf-features h2 { font-size: clamp(32px,3vw,44px); letter-spacing: -.04em; line-height: 1.15; }
-.cf-features > p { margin: 10px 0 42px; color: #abb4c6; font-size: 18px; }
+.cf-features > p { margin: 10px 0 42px; color: #4c638a; font-size: 18px; }
 .cf-grid {
   max-width: 1100px;
   margin: auto;
@@ -17,18 +17,19 @@
 .cf-grid article {
   --pad: clamp(20px,2vw,28px);
   grid-column: span 4;
+  color:white;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   padding: var(--pad) var(--pad) 0;
-  background: radial-gradient(ellipse at 50% 92%,#215de525,transparent 58%), #17191f;
+  background: radial-gradient(ellipse at 50% 92%,#215de525,transparent 58%), #102348;
   border: 1px solid #ffffff17;
   border-radius: 22px;
 }
 .cf-grid article:nth-child(3) { grid-column: span 3; }
 .cf-grid article:nth-child(4) { grid-column: span 5; }
 .cf-grid h3 { font-size: clamp(23px,2.1vw,29px); line-height: 1.15; font-weight: 500; letter-spacing: -.045em; }
-.cf-grid p { margin: 10px 0 22px; color: #b8bdca; max-width: 54ch; font-size: 15px; line-height: 1.45; }
+.cf-grid p { margin: 10px 0 22px; color: #c6d6f4; max-width: 54ch; font-size: 15px; line-height: 1.45; }
 .cf-art { height: 204px; position: relative; margin-top: auto; }
 .cf-matrix { position: absolute; inset: 0 calc(-1 * var(--pad)); display: grid; place-items: center; overflow: clip; }
 .cf-tiles {
@@ -69,14 +70,14 @@
   gap: 10px;
   font-size: 14px;
   line-height: 1.3;
-  background: linear-gradient(115deg,#2c303b,#242833);
+  background: linear-gradient(115deg,#213f72,#193463);
   border: 1px solid #ffffff0f;
   border-radius: 12px;
   padding: 9px 12px;
   color: #f0f3ff;
-  --status: #68e4b7;
+  --status: #98d9ff;
 }
-.cf-issues > div:nth-child(3) { --status: #ffba79; }
+.cf-issues > div:nth-child(3) { --status: #fff; }
 .cf-issues small { display: block; color: #a9b5d1; font: 11px/1.5 monospace; }
 .cf-issues span,.cf-issues b {
   color: var(--status); background: color-mix(in srgb,var(--status) 10%,transparent);
@@ -85,7 +86,7 @@
 .cf-issues span { width: 28px; text-align: center; border-radius: 50%; }
 .cf-issues b { margin-left: auto; font-size: 12px; }
 .cf-report {
-  background: linear-gradient(130deg,#252934,#20232d);
+  background: linear-gradient(130deg,#203f76,#162f5a);
   border: 1px solid #ffffff10;
   padding: 16px 18px;
   border-radius: 14px;
@@ -113,7 +114,7 @@
   background: linear-gradient(#528cff,#1f54e5);
   transform-origin: bottom;
 }
-.cf-bars i { width: 100%; background: #546380; border-top: 3px solid #242837; }
+.cf-bars i { width: 100%; background: #546380; border-top: 3px solid #162f5a; }
 .cf-callout {
   position: absolute;
   top: -3%; left: 52%;

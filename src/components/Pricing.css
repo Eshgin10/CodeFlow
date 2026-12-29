@@ -110,13 +110,13 @@
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 6px;
-  background: #dcfce7;
-  color: #166534;
+  background: #e1edff;
+  color: #1443af;
 }
 
 .pricing-toggle-btn.active .pricing-badge {
-  background: #22c55e;
-  color: #fff;
+  background: #fff;
+  color: #1649b8;
 }
 
 /* Pricing grid */
@@ -156,7 +156,7 @@
 }
 
 .pricing-card-highlighted .pricing-check {
-  color: #22c55e;
+  color: #9acaff;
 }
 
 .pricing-card-highlighted .pricing-card-divider {
