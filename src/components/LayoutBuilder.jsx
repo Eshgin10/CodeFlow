@@ -1,210 +1,117 @@
-import { useEffect, useState } from 'react'
 import './LayoutBuilder.css'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 
-const FeatureCard = ({ title, description, isFirst, isSecond, isThird, isFourth, shouldAutoAnimate }) => {
+const languages = [
+  'python', 'react', 'typescript', 'rust', 'nodedotjs', 'go',
+  'github', 'javascript', 'vuedotjs', 'swift', 'html5', 'docker'
+]
+
+function Suggestion() {
   return (
-    <div className={`lb-card ${shouldAutoAnimate ? 'lb-card-auto-active' : ''}`}>
-      <h3 className="lb-card-title">{title}</h3>
-      <p className="lb-card-desc">{description}</p>
-      <div className="lb-card-placeholder" aria-hidden="true">
-        {isFirst ? (
-          <>
-            <div className="code-editor-first">
-              <div className="code-line-first">
-                <span className="line-num-first">1</span>
-                <span className="kw-first">function</span> <span className="fn-first">fetchUserData</span>(<span className="param-first">userId</span>) {'{'}
-              </div>
-              <div className="code-line-first">
-                <span className="line-num-first">2</span>
-                  <span className="kw-first">const</span> <span className="var-first">response</span> = <span className="kw-first">await</span> <span className="fn-first">fetch</span>(<span className="str-first">`/api/users/${'{userId}'}`</span>);
-              </div>
-              <div className="code-line-first gap-line">
-                <span className="line-num-first">3</span>
-                  <span className="comment-first">// validation needed</span>
-              </div>
-              <div className="code-line-first suggestion-line">
-                <span className="line-num-first">4</span>
-                  <span className="kw-first">if</span> (!<span className="var-first">response</span>.<span className="fn-first">ok</span>) <span className="kw-first">throw</span> <span className="kw-first">new</span> <span className="fn-first">Error</span>(<span className="str-first">'Failed'</span>);
-              </div>
-              <div className="code-line-first">
-                <span className="line-num-first">5</span>
-                  <span className="kw-first">return</span> <span className="kw-first">await</span> <span className="var-first">response</span>.<span className="fn-first">json</span>();
-              </div>
-              <div className="code-line-first">
-                <span className="line-num-first">6</span>
-                {'}'}
-              </div>
-            </div>
-            <div className="scan-beam-first"></div>
-            <div className="suggestion-cursor-first">✨</div>
-            <div className="suggestion-icon-first">🧩</div>
-            <div className="ai-cue-first">💬</div>
-          </>
-        ) : isSecond ? (
-          <>
-            <div className="sync-line sync-line-1"></div>
-            <div className="sync-line sync-line-2"></div>
-            <div className="sync-line sync-line-3"></div>
-            <div className="sync-line sync-line-4"></div>
-            <div className="code-block">
-              <div className="code-line"><span className="keyword">function</span> <span className="function-name">calculateTotal</span>(<span className="param">items</span>) {'{'}</div>
-              <div className="code-line">  <span className="keyword">let</span> sum = <span className="string">0</span>;</div>
-              <div className="code-line">  <span className="keyword">for</span> (<span className="keyword">let</span> item <span className="keyword">of</span> items) {'{'}</div>
-              <div className="code-line">    sum += item.price;</div>
-              <div className="code-line">  {'}'} <span className="keyword">return</span> sum; {'}'}</div>
-            </div>
-            <div className="doc-panel">
-              <div className="doc-header">calculateTotal()</div>
-              <div className="doc-line"><strong>Parameters:</strong></div>
-              <div className="doc-line">• items: Array of items</div>
-              <div className="doc-line"><strong>Returns:</strong> Total sum</div>
-              <div className="doc-line">Calculates sum of prices</div>
-              <div className="doc-check">✓</div>
-            </div>
-          </>
-        ) : isThird ? (
-          <>
-            <div className="debug-editor">
-              <div className="code-line-debug">
-                <span className="line-num">1</span>
-                <span className="kw-debug">function</span> <span className="fn-debug">processData</span>(<span className="var-debug">data</span>) {'{'}
-              </div>
-              <div className="code-line-debug">
-                <span className="line-num">2</span>
-                  <span className="kw-debug">const</span> <span className="var-debug">result</span> = data.<span className="fn-debug">map</span>(<span className="var-debug">item</span> =&gt; {'{'}
-              </div>
-              <div className="code-line-debug error-line">
-                <span className="line-num">3</span>
-                    <span className="kw-debug">return</span> item.<span className="var-debug">value</span> * <span className="str-debug">2</span>
-              </div>
-              <div className="code-line-debug">
-                <span className="line-num">4</span>
-                  {'}'});
-              </div>
-              <div className="code-line-debug">
-                <span className="line-num">5</span>
-                  <span className="kw-debug">return</span> <span className="var-debug">result</span>;
-              </div>
-              <div className="code-line-debug">
-                <span className="line-num">6</span>
-                {'}'}
-              </div>
-            </div>
-            <div className="scan-bar-debug"></div>
-            <div className="warning-icon">⚠️</div>
-            <div className="check-icon">✅</div>
-            <div className="editor-ripple"></div>
-            <div className="debug-complete-icon">🛡️</div>
-          </>
-        ) : isFourth ? (
-          <>
-            <div className="scan-bar"></div>
-            <div className="review-code-block">
-              <div className="review-code-line"><span className="kw">const</span> <span className="var">userData</span> = fetchUser();</div>
-              <div className="review-code-line"><span className="kw">if</span> (<span className="var">userData</span>) {'{'}</div>
-              <div className="review-code-line problem">  <span className="kw">let</span> <span className="var">usr_nm</span> = <span className="var">userData</span>.name;</div>
-              <div className="review-code-line">  <span className="fn">console</span>.log(<span className="var">usr_nm</span>);</div>
-              <div className="review-code-line">{'}'}</div>
-            </div>
-            <div className="tooltip">Rename to match team standards</div>
-            <div className="review-panel">
-              <div className="review-item success">
-                <span className="review-icon">✓</span>
-                <span>Naming convention consistent</span>
-              </div>
-              <div className="review-item success">
-                <span className="review-icon">✓</span>
-                <span>Indentation correct</span>
-              </div>
-              <div className="review-item warning">
-                <span className="review-icon">⚠</span>
-                <span>Variable naming issue</span>
-              </div>
-              <div className="review-item success">
-                <span className="review-icon">✓</span>
-                <span>No unused variables</span>
-              </div>
-              <div className="review-shield">🛡</div>
-            </div>
-          </>
-        ) : (
-          <div className="lb-card-placeholder-inner">Visual / Interactive Area</div>
+    <div className="cf-matrix">
+      <div className="cf-tiles">
+        {languages.map(icon => <span key={icon}>
+          <svg viewBox="0 0 24 24"><use href={import.meta.env.BASE_URL + 'stack.svg#' + icon} /></svg>
+        </span>)}
+      </div>
+      <svg className="cf-terminal" viewBox="0 0 64 64" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 21l10 10-10 10m15 1h16"/>
+        <path fill="white" stroke="none" d="M42 11Q43 23 54 24Q43 25 42 36Q41 25 30 24Q41 23 42 11"/>
+      </svg>
+    </div>
+  )
+}
+
+const sources = [
+  ['TS', '#6daeff', 36, 44], ['JS', '#ffe184', 36, 156],
+  ['{}', '#68e2cb', 444, 44], ['#', '#c4afff', 444, 156]
+]
+
+function Documentation() {
+  return (
+    <svg className="cf-network" viewBox="0 0 480 200" fill="none">
+      {sources.map(([name,color,x,y], i) => (
+        <g key={name} transform={`translate(${x} ${y})`}>
+          <g transform={`scale(${x < 240 ? 1 : -1} ${y < 100 ? 1 : -1})`}>
+            <path id={'doc-route-' + i} d="M23 0H70Q82 0 82 12V28Q82 40 94 40H168" stroke="#506181"/>
+            <circle r="3" fill="#91d9ff" className="cf-signal">
+              <animateMotion dur="3s" begin={-i * .71 + 's'} repeatCount="indefinite">
+                <mpath href={'#doc-route-' + i}/>
+              </animateMotion>
+            </circle>
+          </g>
+          <circle r="23" fill={color} fillOpacity=".12" stroke={color} strokeOpacity=".36"/>
+          <text fill={color} textAnchor="middle" y="6" fontSize="18" fontWeight="700">{name}</text>
+        </g>
+      ))}
+      <g transform="translate(240 100)">
+        <circle r="71" fill="#377bff" fillOpacity=".08" stroke="#407ffb" strokeOpacity=".26"/>
+        <circle r="58" fill="#142442" stroke="#3465ad"/>
+        <g className="cf-orbit">
+          <circle cx="58" r="4" fill="#88ceff"/>
+          <circle cx="-71" r="3" fill="#5795ff"/>
+        </g>
+        <circle r="34" fill="#276bff"/>
+        <path stroke="white" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round"
+          d="M-12 -16H4L13 -7V16H-12Z M4 -16V-7H13 M-6 -1H6 M-6 5H3"/>
+      </g>
+    </svg>
+  )
+}
+
+function Debugging() {
+  return (
+    <div className="cf-issues">
+      {['Missing null check', 'Unused import', 'Async timeout', 'Invalid return type'].map((issue,i) =>
+        <div key={issue}>
+          <span>{i === 2 ? '!' : '✓'}</span>
+          <div>{issue}<small>{['user.ts:42','index.ts:8','api.ts:26','cart.ts:91'][i]}</small></div>
+          <b>{i === 2 ? 'Tracing' : 'Fixed'}</b>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const checks = [[52,18],[62,21],[46,12],[74,17],[55,14],[84,20],[71,18],[90,24],[63,14],[81,17],[69,10],[87,20]]
+function Review() {
+  return (
+    <div className="cf-report">
+      <div className="cf-key"><strong>Review activity</strong><span>Passed</span><span>Flagged</span></div>
+      <div className="cf-bars">
+        {checks.map(([total,flagged],i) =>
+          <span key={i} style={{height:total+'%', '--order':i}}>
+            <i style={{height:flagged+'%'}} />
+          </span>
         )}
+        <div className="cf-callout">Pull request #128<strong>18 of 20 checks passed</strong></div>
       </div>
     </div>
   )
 }
 
-const LayoutBuilder = () => {
-  const [isSmallScreen, setIsSmallScreen] = useState(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false
-    return window.matchMedia('(max-width: 768px)').matches
-  })
-  const [sectionRef, isVisible] = useIntersectionObserver({ trackOnce: !isSmallScreen })
+const features = [
+  ['Contextual Code Suggestions', 'Get completions that follow the patterns and naming conventions in your codebase.', <Suggestion />],
+  ['Automated Documentation', 'Keep function descriptions and examples in sync as your code changes.', <Documentation />],
+  ['Intelligent Debugging', 'Trace errors across files and find the line that needs a fix.', <Debugging />],
+  ['Code Review Automation', 'Check every pull request against your team’s standards and see what needs attention before merging.', <Review />]
+]
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) {
-      return
-    }
-
-    const mediaQuery = window.matchMedia('(max-width: 768px)')
-    const handleChange = event => setIsSmallScreen(event.matches)
-
-    handleChange(mediaQuery)
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange)
-      return () => mediaQuery.removeEventListener('change', handleChange)
-    }
-
-    mediaQuery.addListener(handleChange)
-    return () => mediaQuery.removeListener(handleChange)
-  }, [])
-
-  const shouldAutoAnimate = isSmallScreen && isVisible
-
+export default function LayoutBuilder() {
+  const [ref, visible] = useIntersectionObserver({ trackOnce: false, threshold: 0, rootMargin: '80px' })
   return (
-    <section 
-      ref={sectionRef}
-      className="layout-builder" 
-      id="features"
-    >
-      <div className="lb-container">
-        <header className={`lb-header animate-header ${isVisible ? 'animate-in' : ''}`}>
-          <h2 className="lb-title">Features</h2>
-          <p className="lb-subtitle">How we keep you in flow while coding</p>
-        </header>
-
-        <div className={`lb-grid ${isVisible ? 'cards-visible' : ''} ${shouldAutoAnimate ? 'lb-grid-mobile-active' : ''}`}>
-          <FeatureCard
-            title="Contextual Code Suggestions"
-            description="Understand your project's architecture and coding patterns, not just generic snippets."
-            isFirst
-            shouldAutoAnimate={shouldAutoAnimate}
-          />
-          <FeatureCard
-            title="Automated Documentation"
-            description="Documentation that actually stays up-to-date as you code."
-            isSecond
-            shouldAutoAnimate={shouldAutoAnimate}
-          />
-          <FeatureCard
-            title="Intelligent Debugging"
-            description="Trace issues across your entire stack with AI-powered analysis."
-            isThird
-            shouldAutoAnimate={shouldAutoAnimate}
-          />
-          <FeatureCard
-            title="Code Review Automation"
-            description="Automated reviews that learn your team's standards and best practices."
-            isFourth
-            shouldAutoAnimate={shouldAutoAnimate}
-          />
-        </div>
+    <section ref={ref} id="features" className={'cf-features' + (visible ? ' in-view' : '')} aria-labelledby="features-title">
+      <h2 id="features-title">Features</h2>
+      <p>How we keep you in flow while coding</p>
+      <div className="cf-grid">
+        {features.map(([title, copy, visual]) =>
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+            <div className="cf-art" aria-hidden="true">{visual}</div>
+          </article>
+        )}
       </div>
     </section>
   )
 }
-
-export default LayoutBuilder
