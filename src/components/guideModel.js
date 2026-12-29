@@ -84,10 +84,10 @@ export function createGuide(canvas) {
     scene.add(light)
   }
   return {
-    pose(t, side, speed, greeting, stop = 0) {
+    pose(t, speed, greeting, stop = 0) {
       const sway = Math.sin(t * 2.55)
       bot.position.y = sway * .057
-      bot.rotation.set(-.04 + .04 * sway, -.47 * side, -.12 * side - speed * .14)
+      bot.rotation.set(-.04 + .04 * sway, .58 * speed, -speed * .27)
       head.rotation.set(.04 * Math.sin(t * 2), .095 * Math.sin(t * 1.3), .09 * Math.cos(t * 1.6))
       stalk.rotation.z = .24 + .13 * sway
       const blink = Math.min(1, .075 + Math.abs((t + 1.3) % 4.1 - 2.05) * 9)

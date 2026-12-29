@@ -34,3 +34,6 @@
   .App .guide-slot { background: url('/guide.png') center / contain no-repeat; }
   html { scroll-behavior: auto; }
 }
+
+.flow-guide { transition: opacity .16s ease; }
+.flow-guide.passing { opacity: .22; }
