@@ -1,4 +1,5 @@
 import Hero from './components/Hero'
+import Guide from './components/Guide'
 import LayoutBuilder from './components/LayoutBuilder'
 import Testimonials from './components/Testimonials'
 import Benefits from './components/Benefits'
@@ -11,6 +12,7 @@ function App() {
   return (
     <div className="App">
       <Hero />
+      <Guide />
       <LayoutBuilder />
       <Benefits />
       <Testimonials />

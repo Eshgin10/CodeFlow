@@ -63,6 +63,7 @@ const Hero = () => {
       {/* Main content - single center-aligned column */}
       <div className="hero-main">
         <div className="hero-main-container">
+          <div className="guide-slot" aria-hidden="true" />
           {/* Social proof section */}
           <div className={`hero-proof-badge animate-item ${isVisible ? 'animate-in' : ''}`}>
             <span className="proof-text">
