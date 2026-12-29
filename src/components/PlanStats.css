@@ -1,6 +1,5 @@
 .plan-stats {
   color: #102650;
-  background: white;
   padding: 120px clamp(18px, 4vw, 48px) clamp(56px, 7vw, 104px);
 }
 .stats-layout {
