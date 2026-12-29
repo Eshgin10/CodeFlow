@@ -3,6 +3,7 @@ import Guide from './components/Guide'
 import LayoutBuilder from './components/LayoutBuilder'
 import Testimonials from './components/Testimonials'
 import Benefits from './components/Benefits'
+import CaseStudies from './components/CaseStudies'
 import Pricing from './components/Pricing'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
@@ -15,6 +16,7 @@ function App() {
       <Guide />
       <LayoutBuilder />
       <Benefits />
+      <CaseStudies />
       <Testimonials />
       <Pricing />
       <CTA />

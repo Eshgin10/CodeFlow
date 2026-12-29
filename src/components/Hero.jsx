@@ -40,6 +40,7 @@ export default function Hero() {
           <nav id="hero-navigation" className={'hero-menu' + (open ? ' open' : '')} onClick={close}>
             <a href="#features">Features</a>
             <a href="#benefits">Benefits</a>
+            <a href="#cases">Case studies</a>
             <a href="#about">Testimonials</a>
             <a href="#pricing">Pricing</a>
           </nav>

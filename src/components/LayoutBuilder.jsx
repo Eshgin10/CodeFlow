@@ -23,7 +23,7 @@ function Suggestion() {
 }
 
 const sources = [
-  ['TS', '#6daeff', 36, 44], ['JS', '#b3d6ff', 36, 156],
+  ['typescript', '#3178c6', 36, 44], ['javascript', '#fff', 36, 156],
   ['{}', '#70caff', 444, 44], ['#', '#e0ecff', 444, 156]
 ]
 
@@ -40,8 +40,17 @@ function Documentation() {
               </animateMotion>
             </circle>
           </g>
-          <circle r="23" fill={color} fillOpacity=".12" stroke={color} strokeOpacity=".36"/>
-          <text fill={color} textAnchor="middle" y="6" fontSize="18" fontWeight="700">{name}</text>
+          {x < 240 ? (
+            <g>
+              <rect x="-20" y="-20" width="40" height="40" rx="3" fill={i === 0 ? 'white' : '#102348'}/>
+              <use href={import.meta.env.BASE_URL + 'stack.svg#' + name} x="-20" y="-20" width="40" height="40" fill={color}/>
+            </g>
+          ) : (
+            <g>
+              <circle r="23" fill={color} fillOpacity=".12" stroke={color} strokeOpacity=".36"/>
+              <text fill={color} textAnchor="middle" y="6" fontSize="18" fontWeight="700">{name}</text>
+            </g>
+          )}
         </g>
       ))}
       <g transform="translate(240 100)">

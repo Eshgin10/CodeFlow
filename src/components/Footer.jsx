@@ -43,6 +43,7 @@ const Footer = () => {
               <li><a href="#home" className="footer-link">Home</a></li>
               <li><a href="#features" className="footer-link">Features</a></li>
               <li><a href="#benefits" className="footer-link">Benefits</a></li>
+              <li><a href="#cases" className="footer-link">Case studies</a></li>
               <li><a href="#pricing" className="footer-link">Pricing</a></li>
             </ul>
           </div>
