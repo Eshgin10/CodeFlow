@@ -5,6 +5,7 @@ import Testimonials from './components/Testimonials'
 import Benefits from './components/Benefits'
 import CaseStudies from './components/CaseStudies'
 import Pricing from './components/Pricing'
+import PlanStats from './components/PlanStats'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
 import './App.css'
@@ -18,6 +19,7 @@ function App() {
       <Benefits />
       <CaseStudies />
       <Testimonials />
+      <PlanStats />
       <Pricing />
       <CTA />
       <Footer />
