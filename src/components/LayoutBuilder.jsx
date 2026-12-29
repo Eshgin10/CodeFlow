@@ -93,8 +93,8 @@ function Review() {
 const features = [
   ['Contextual Code Suggestions', 'Get completions that follow the patterns and naming conventions in your codebase.', <Suggestion />],
   ['Automated Documentation', 'Keep function descriptions and examples in sync as your code changes.', <Documentation />],
-  ['Intelligent Debugging', 'Trace errors across files and find the line that needs a fix.', <Debugging />],
-  ['Code Review Automation', 'Check every pull request against your team’s standards and see what needs attention before merging.', <Review />]
+  ['Intelligent Debugging', 'Trace errors across files and find the line that needs a fix.', <Debugging />, 'debugging'],
+  ['Code Review Automation', 'Check every pull request against your team’s standards and see what needs attention before merging.', <Review />, 'review']
 ]
 
 export default function LayoutBuilder() {
@@ -104,8 +104,8 @@ export default function LayoutBuilder() {
       <h2 id="features-title">Features</h2>
       <p>How we keep you in flow while coding</p>
       <div className="cf-grid">
-        {features.map(([title, copy, visual]) =>
-          <article key={title}>
+        {features.map(([title, copy, visual, id]) =>
+          <article key={title} id={id}>
             <h3>{title}</h3>
             <p>{copy}</p>
             <div className="cf-art" aria-hidden="true">{visual}</div>
