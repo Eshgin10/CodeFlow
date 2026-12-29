@@ -1,38 +1,47 @@
-import { Check, Command, CornerDownLeft, ArrowRight, XClose } from '@untitledui/icons'
+import { ArrowRight, BookOpen01, FileCode01, RefreshCw01, ShieldTick, XClose } from '@untitledui/icons'
 import { useRef, useState } from 'react'
-import mist from '../assets/mist.webp'
-import wave from '../assets/wave.webp'
-import peak from '../assets/peak.webp'
 import './CaseStudies.css'
 
-// Unsplash photography: Alessio Soggetti (gdE-5Oui1Y0), Luke Aram
-// (VJXli4Icw_0), Matthew Stephenson (eYrAMh7msi4).
 const examples = [
   {
-    image: mist,
     title: 'The missing orders',
     summary: 'Trace a checkout bug across three files.',
-    art: <span className="case-files"><span>cart.ts</span><span>checkout.ts</span><span>orders.ts</span></span>,
+    art: (
+      <span className="case-files">
+        {['cart.ts', 'checkout.ts', 'orders.ts'].map(file =>
+          <span key={file}><FileCode01 size={22} />{file}</span>
+        )}
+      </span>
+    ),
     problem: 'A buyer pays for a cart, but the order page shows an empty list. The payment request succeeds, so the checkout logs look normal.',
     approach: 'Follow the cart from checkout to order creation. CodeFlow flags a shared array that gets cleared as soon as the payment completes.',
     change: 'Copy the list when creating the order. A regression test can now clear the cart and check that the order still contains both items.',
     code: 'const order = { items: [...cart.items] }'
   },
   {
-    image: wave,
     title: 'A safer code review',
     summary: 'Catch a race between two search requests.',
-    art: <span className="case-review"><Check size={17} /> Review complete</span>,
+    art: (
+      <span className="case-review">
+        <ShieldTick size={54} />
+        <span>Review complete</span>
+      </span>
+    ),
     problem: 'A search for “blue” sometimes shows results for “bl”. Two requests are in flight, and the older one can finish last.',
     approach: 'During review, CodeFlow points out that both responses update the same list. Assign each query an ID and only display results for the latest one.',
     change: 'Simulate a slow first request and a fast second request. The late response now leaves the newer results on screen.',
     code: 'if (id === latestId) show(results)'
   },
   {
-    image: peak,
     title: 'API docs in sync',
     summary: 'Fix an outdated TypeScript example.',
-    art: <span className="case-keys"><span><Command size={30} /></span><span><CornerDownLeft size={30} /></span></span>,
+    art: (
+      <span className="case-doc">
+        <span><BookOpen01 size={24} />Quickstart</span>
+        <span>upload(file, options)</span>
+        <RefreshCw01 size={46} />
+      </span>
+    ),
     problem: 'A release changes the upload function to take an options object. The quickstart still passes a boolean, so its example fails to compile.',
     approach: 'Compare the exported TypeScript signature with the example in the guide. CodeFlow suggests replacing the boolean with a named option.',
     change: 'Run the revised snippet through the type checker alongside the source. It now matches the public API, and future mismatches can fail the build.',
@@ -53,7 +62,6 @@ export default function CaseStudies() {
           {examples.map((item, index) => (
             <button key={item.title} type="button" className="case-card" aria-haspopup="dialog"
               onClick={() => { setSelected(index); panel.current.showModal() }}>
-              <img src={item.image} alt="" loading="lazy" />
               <span className="case-art" aria-hidden="true">{item.art}</span>
               <span className="case-caption"><strong>{item.title}</strong>{item.summary}</span>
               {index < examples.length - 1 && <span className="case-arrow" aria-hidden="true">

@@ -1,4 +1,4 @@
-import { Check, Phone, TerminalSquare } from '@untitledui/icons'
+import { CheckCircle, Phone, ArrowRight } from '@untitledui/icons'
 import './Pricing.css'
 import { useState, useEffect } from 'react'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
@@ -27,7 +27,7 @@ const PricingCard = ({ title, description, price, period, features, ctaText, isH
       <ul className="pricing-features">
         {features.map((feature, idx) => (
           <li key={idx} className="pricing-feature">
-            <Check className="pricing-check" size={20} />
+            <CheckCircle className="pricing-check" size={20} />
             <span>{feature}</span>
           </li>
         ))}
@@ -36,9 +36,9 @@ const PricingCard = ({ title, description, price, period, features, ctaText, isH
       <button className="pricing-cta">
         <span>{ctaText}</span>
         {isEnterprise ? (
-          <Phone className="pricing-phone-icon" size={16} />
+          <Phone className="pricing-phone-icon" size={20} />
         ) : (
-          <TerminalSquare className="pricing-btn-icon" size={16} />
+          <ArrowRight className="pricing-btn-icon" size={20} />
         )}
       </button>
     </div>

@@ -38,7 +38,7 @@
 .hero-brand { gap: 9px; font-size: 23px; letter-spacing: -.055em; font-weight: 700; }
 .hero-menu { gap: clamp(18px,2.4vw,36px); color: #253e67; }
 .hero-menu a:hover { color: #2563eb; }
-.hero-brand svg { color:#2563eb; }
+.hero-brand svg { width:36px; height:36px; padding:6px; border-radius:11px; background:#205de3; color:white; }
 .hero .hero-start { margin-left: auto; color:white; background:#2563eb; border: 1px solid #2563eb; border-radius: 40px; padding: 9px 20px; }
 .hero-start:hover { background:#174ac6; }
 .hero-prompts a:hover { background:#eef5ff; }
@@ -84,39 +84,35 @@
   bottom: 24%;
   gap: 12px;
   font-size: clamp(12px,1vw,15px);
-  padding: 12px 19px;
+  padding: 8px 18px 8px 9px;
   background: #fff;
   border: 1px solid #dce8ff;
   border-radius: 40px;
   box-shadow: 0 12px 26px #1c53b52b;
 }
-.hero-prompts svg { width: 18px; height: 18px; }
-.hero-prompts svg:last-child { margin-left: 22px; color: #2563eb; }
-.hero-prompts a:first-child { left: 4%; transform: rotate(-4deg); }
-.hero-prompts a:last-child { right: 3%; transform: rotate(5deg); }
+.hero-prompts svg { width:34px; height:34px; padding:6px; background:#e9f1ff; color:#1954d5; border-radius:50%; }
+.hero-prompts a:first-child { left: 4%; }
+.hero-prompts a:last-child { right: 3%; }
 .hero-cursor {
   position: absolute;
   left: 66%; bottom: 3%;
   color:#205de3;
   transform: rotate(7deg);
 }
-.hero-cursor > svg { position:absolute; top:-18px; left:-23px; }
+.hero-cursor > svg { position:absolute; top:-23px; left:-26px; fill:currentColor; stroke:white; stroke-width:1.5; }
 .hero-cursor span { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:white; padding:5px 15px; background:#205de3; border-radius:24px; }
 .hero-stack { padding: clamp(54px,8vh,94px) 18px 34px; }
 .hero-stack p { font-size:15px; color:#4c638a; }
 .hero-stack ul { display:flex; flex-wrap:wrap; justify-content:center; gap:24px clamp(32px,5.6vw,92px); margin:30px auto 0; }
 .hero-stack li { gap:9px; font-size:clamp(20px,2vw,28px); font-weight:700; letter-spacing:-.05em; color:#183663; }
-.hero-stack li:is(:first-child,:last-child) { opacity:.78; }
 .hero-stack svg { width:1.24em; height:1.24em; fill:currentColor; }
 @media(prefers-reduced-motion:no-preference) {
-  .hero-prompts a,.hero-cursor { animation:cf-hover 4s ease-in-out infinite alternate; }
-  .hero-prompts a:last-child { animation-delay:-3s; }
+  .hero-cursor { animation:cf-hover 4s ease-in-out infinite alternate; }
   .hero-cursor { animation-delay:-1s; }
   @keyframes cf-hover { to { translate:0 -9px; } }
 }
 @media(max-width:1020px) {
   .hero-prompts a { bottom:16%; padding:10px 13px; gap:7px; }
-  .hero-prompts svg:last-child { margin-left:4px; }
   .hero-sky::before { background-size:120% 100%; background-position:center; background-repeat:no-repeat; }
 }
 @media(max-width:800px) {
@@ -143,14 +139,14 @@
   .hero-main-container p { max-width:350px; font-size:16px; }
   .hero-actions { font-size:13px; }
   .hero-actions a { padding:11px 14px; gap:5px; }
-  .hero-prompts a { font-size:11px; gap:6px; padding:10px; }
-  .hero-prompts svg { width:14px; height:14px; }
+  .hero-prompts a { font-size:12px; gap:6px; padding:6px 10px 6px 6px; }
+  .hero-prompts svg { width:28px; height:28px; padding:5px; }
   .hero-stack li { font-size:17px; }
 }
 @media(max-width:360px) {
   .hero-brand { font-size:18px; }
-  .hero-brand svg { width:22px; }
+  .hero-brand svg { width:29px; height:29px; padding:5px; border-radius:9px; }
   .hero-header { gap:5px; }
   .hero-actions a { padding:10px; }
-  .hero-prompts svg:first-child { display:none; }
+  .hero-prompts a { font-size:11px; gap:4px; }
 }

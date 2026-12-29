@@ -1,4 +1,4 @@
-import { Terminal, File02, Brackets, Hash02, Check, AlertCircle } from '@untitledui/icons'
+import { Code02, FileCode01, BookOpen01, GitBranch01, CheckCircle, AlertCircle } from '@untitledui/icons'
 import './LayoutBuilder.css'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 
@@ -15,14 +15,14 @@ function Suggestion() {
           <svg viewBox="0 0 24 24"><use href={import.meta.env.BASE_URL + 'stack.svg#' + icon} /></svg>
         </span>)}
       </div>
-      <Terminal className="cf-terminal" size={78} />
+      <Code02 className="cf-terminal" size={78} />
     </div>
   )
 }
 
 const sources = [
   ['typescript', '#3178c6', 36, 44], ['javascript', '#fff', 36, 156],
-  ['{}', '#70caff', 444, 44], ['#', '#e0ecff', 444, 156]
+  ['guide', '#70caff', 444, 44], ['branch', '#e0ecff', 444, 156]
 ]
 
 function Documentation() {
@@ -46,7 +46,7 @@ function Documentation() {
           ) : (
             <g>
               <circle r="23" fill={color} fillOpacity=".12" stroke={color} strokeOpacity=".36"/>
-              {name === '{}' ? <Brackets x="-12" y="-12" size={24} color={color} /> : <Hash02 x="-12" y="-12" size={24} color={color} />}
+              {name === 'guide' ? <BookOpen01 x="-12" y="-12" size={24} color={color} /> : <GitBranch01 x="-12" y="-12" size={24} color={color} />}
             </g>
           )}
         </g>
@@ -59,7 +59,7 @@ function Documentation() {
           <circle cx="-71" r="3" fill="#5795ff"/>
         </g>
         <circle r="34" fill="#276bff"/>
-        <File02 x="-18" y="-18" size={36} color="white" />
+        <FileCode01 x="-18" y="-18" size={36} color="white" />
       </g>
     </svg>
   )
@@ -70,7 +70,7 @@ function Debugging() {
     <div className="cf-issues">
       {['Missing null check', 'Unused import', 'Async timeout', 'Invalid return type'].map((issue,i) =>
         <div key={issue}>
-          <span>{i === 2 ? <AlertCircle size={16} /> : <Check size={16} />}</span>
+          <span>{i === 2 ? <AlertCircle size={18} /> : <CheckCircle size={18} />}</span>
           <div>{issue}<small>{['user.ts:42','index.ts:8','api.ts:26','cart.ts:91'][i]}</small></div>
           <b>{i === 2 ? 'Tracing' : 'Fixed'}</b>
         </div>

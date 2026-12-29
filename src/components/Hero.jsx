@@ -1,4 +1,4 @@
-import { Code02, Menu05, XClose, ArrowRight, Terminal, Stars01, Send01, Cursor03 } from '@untitledui/icons'
+import { Code02, Menu05, XClose, ArrowRight, SearchMd, GitPullRequest, Cursor03 } from '@untitledui/icons'
 import { useEffect, useRef, useState } from 'react'
 import './Hero.css'
 
@@ -49,22 +49,22 @@ export default function Hero() {
           <p>Debug, refactor, and document your work with an assistant that understands your codebase.</p>
           <div className="hero-actions">
             <a href="#features">Explore features</a>
-            <a href="#pricing">Get started <ArrowRight size={16} /></a>
+            <a href="#pricing">Get started <ArrowRight size={20} /></a>
           </div>
         </div>
         <div className="hero-prompts">
           <a href="#debugging">
-            <Terminal size={18} />
+            <SearchMd size={20} />
             Find this bug
-            <Stars01 size={18} />
           </a>
-          <a href="#review">Review my changes
-            <Send01 size={18} />
+          <a href="#review">
+            <GitPullRequest size={20} />
+            Review my changes
           </a>
         </div>
         <span className="hero-cursor" aria-hidden="true">
-          <Cursor03 size={23} />
-          <span><Stars01 size={15} /> CodeFlow AI</span>
+          <Cursor03 size={30} />
+          <span>CodeFlow AI</span>
         </span>
       </div>
       <div className="hero-stack">
