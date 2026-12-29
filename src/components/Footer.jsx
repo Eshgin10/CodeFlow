@@ -40,7 +40,7 @@ const Footer = () => {
           <div className="footer-column">
             <h3 className="footer-column-title">Company</h3>
             <ul className="footer-links">
-              <li><a href="#about" className="footer-link">About Us</a></li>
+              <li><a href="#about" className="footer-link">Testimonials</a></li>
               <li><a href="#contact" className="footer-link">Try the demo</a></li>
               <li><a href="#" className="footer-link">Blog</a></li>
               <li><a href="#" className="footer-link">Careers</a></li>

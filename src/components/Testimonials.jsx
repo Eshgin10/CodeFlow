@@ -1,94 +1,60 @@
-import { useState, useEffect } from 'react'
+import { createElement, useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, Atom01, Waves, Sun, Compass, LayersThree01, Triangle, Stars01, Cube01 } from '@untitledui/icons'
 import './Testimonials.css'
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 
-const TestimonialCard = ({ quote, author, role, avatar }) => {
-  return (
-    <div className="t-card">
-      <p className="t-quote">“{quote}”</p>
-      <div className="t-footer">
-        <img className="t-avatar" src={avatar} alt={author} loading="lazy" />
-        <div className="t-author">
-          <span className="t-name">{author}</span>
-          <span className="t-role">{role}</span>
-        </div>
-      </div>
-    </div>
-  )
-}
+const teams = [
+  ['Orbit', Atom01, 'Cut our PR review time by 60%.'],
+  ['Flowly', Waves, 'Finally, AI that understands our codebase.'],
+  ['Lumen', Sun, 'Docs stay up to date automatically.'],
+  ['Northwind', Compass, 'Debugging across services is a breeze.'],
+  ['Kano', LayersThree01, 'The suggestions feel human and contextual.'],
+  ['Alto', Triangle, 'Onboarded juniors 2x faster.'],
+  ['Nova', Stars01, 'Beautiful developer UX.'],
+  ['Arcadia', Cube01, 'Code reviews are much more consistent.']
+]
 
-const Testimonials = () => {
-  const [isSmallScreen, setIsSmallScreen] = useState(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false
-    return window.matchMedia('(max-width: 768px)').matches
-  })
-  const [sectionRef, isVisible] = useIntersectionObserver({ trackOnce: !isSmallScreen })
+export default function Testimonials() {
+  const track = useRef(null)
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) {
-      return
+    const row = track.current
+    const update = () => {
+      const end = row.scrollWidth - row.clientWidth
+      setProgress(row.scrollLeft <= 1 ? 0 : row.scrollLeft >= end - 1 ? 1 : row.scrollLeft / end)
     }
-
-    const mediaQuery = window.matchMedia('(max-width: 768px)')
-    const handleChange = event => setIsSmallScreen(event.matches)
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange)
-      return () => mediaQuery.removeEventListener('change', handleChange)
+    const observer = new ResizeObserver(update)
+    observer.observe(row)
+    row.addEventListener('scroll', update)
+    return () => {
+      observer.disconnect()
+      row.removeEventListener('scroll', update)
     }
-
-    mediaQuery.addListener(handleChange)
-    return () => mediaQuery.removeListener(handleChange)
   }, [])
 
-  const rowA = [
-    { quote: 'Cut our PR review time by 60%.', author: 'Maya Chen', role: 'Staff Engineer, Orbit', avatar: 'https://i.pravatar.cc/80?img=1' },
-    { quote: 'Finally, AI that understands our codebase.', author: 'Arman Sule', role: 'Tech Lead, Flowly', avatar: 'https://i.pravatar.cc/80?img=2' },
-    { quote: 'Docs stay up to date automatically.', author: 'Ivy Park', role: 'Engineering Manager, Lumen', avatar: 'https://i.pravatar.cc/80?img=3' },
-    { quote: 'Debugging across services is a breeze.', author: 'Diego Ruiz', role: 'SRE, Northwind', avatar: 'https://i.pravatar.cc/80?img=4' },
-  ]
-  const rowB = [
-    { quote: 'The suggestions feel human and contextual.', author: 'Hiro Tanaka', role: 'Principal Engineer, Kano', avatar: 'https://i.pravatar.cc/80?img=5' },
-    { quote: 'Onboarded juniors 2x faster.', author: 'Emma Walsh', role: 'Director of Eng, Alto', avatar: 'https://i.pravatar.cc/80?img=6' },
-    { quote: 'Beautiful developer UX.', author: 'Samir Patel', role: 'CTO, Nova', avatar: 'https://i.pravatar.cc/80?img=7' },
-    { quote: 'Code reviews are much more consistent.', author: 'Ava Rossi', role: 'Lead Dev, Arcadia', avatar: 'https://i.pravatar.cc/80?img=8' },
-  ]
-
-  // Duplicate arrays exactly 2x for perfect seamless loop
-  // Animation will move exactly 50% then reset invisibly
-  const loopA = [...rowA, ...rowA]
-  const loopB = [...rowB, ...rowB]
+  function move(direction) {
+    const row = track.current
+    const [first, second] = row.children
+    row.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) })
+  }
 
   return (
-    <section 
-      ref={sectionRef}
-      id="about" 
-      className="t-section"
-    >
-      <div className="t-container">
-        <header className={`t-header animate-header ${isVisible ? 'animate-in' : ''}`}>
-          <h2 className="t-title">Loved by engineering teams</h2>
-          <p className="t-subtitle">What developers say about building with CodeFlow</p>
-        </header>
-
-        <div className={`t-marquee t-marquee-a animate-item-scale ${isVisible ? 'animate-in' : ''}`}>
-          <div className="t-track">
-            {loopA.map((t, i) => (
-              <TestimonialCard key={`a-${i}`} quote={t.quote} author={t.author} role={t.role} avatar={t.avatar} />
-            ))}
-          </div>
-        </div>
-
-        <div className={`t-marquee t-marquee-b animate-item-scale ${isVisible ? 'animate-in' : ''}`}>
-          <div className="t-track">
-            {loopB.map((t, i) => (
-              <TestimonialCard key={`b-${i}`} quote={t.quote} author={t.author} role={t.role} avatar={t.avatar} />
-            ))}
-          </div>
-        </div>
+    <section id="about" className="t-section" aria-labelledby="team-title">
+      <h2 id="team-title">Testimonials</h2>
+      <div className="t-track" id="team-quotes" ref={track} tabIndex={0} role="group" aria-label="Quotes from engineering teams">
+        {teams.map(([company, Mark, quote]) => (
+          <figure className="t-card" key={company}>
+            <span className="t-badge">{createElement(Mark, { size: 26 })}</span>
+            <blockquote>“{quote}”</blockquote>
+            <figcaption>{company}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="t-controls">
+        <div aria-hidden="true"><span style={{ left: progress * 80 + '%' }} /></div>
+        <button type="button" aria-controls="team-quotes" aria-label="Previous testimonial" disabled={!progress} onClick={() => move(-1)}><ArrowLeft size={20} /></button>
+        <button type="button" aria-controls="team-quotes" aria-label="Next testimonial" disabled={progress === 1} onClick={() => move(1)}><ArrowRight size={20} /></button>
       </div>
     </section>
   )
 }
-
-export default Testimonials

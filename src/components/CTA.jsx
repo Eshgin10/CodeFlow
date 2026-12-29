@@ -1,6 +1,10 @@
-import { FileCode01, Stars01, CornerUpLeft, Check, ArrowRight } from '@untitledui/icons'
+import { Code02, Cursor03, FileCode01, Stars01, CornerUpLeft, Check, ArrowRight } from '@untitledui/icons'
 import { useState } from 'react'
 import './CTA.css'
+
+function Pointer({ label }) {
+  return <span className="editor-pointer" aria-hidden="true"><Cursor03 /><small>{label}</small></span>
+}
 
 function ReviewDemo() {
   const [fixed, setFixed] = useState(false)
@@ -10,11 +14,27 @@ function ReviewDemo() {
   return (
     <div className="sample-review" aria-label="Interactive code review example" role="group">
       <div className="sample-title">
-        <FileCode01 size={18} />
-        config.js <span>Interactive demo</span>
+        <span className="editor-dots" aria-hidden="true" />
+        <span className="editor-tab"><FileCode01 size={16} />config.js</span>
+        <span className="editor-presence" aria-hidden="true"><Code02 size={26} /><Stars01 size={26} /></span>
+        <span>Live demo</span>
       </div>
-      <pre><code><span>1</span><b>const</b> retries = <em>0</em>;<br />
-        <span>2</span><b>const</b> limit = retries <mark>{fixed ? '??' : '||'}</mark> <em>3</em>;</code></pre>
+      <pre><code>{[
+        <><b>const</b> config = {'{'}</>,
+        <>  <mark>retries: <em>0</em></mark><Pointer label="You" /></>,
+        '};',
+        '',
+        <><b>function</b> <i>getLimit</i>(config) {'{'}</>,
+        <>  <b>const</b> limit =</>,
+        <>    <mark>config.retries {fixed ? '??' : '||'} <em>3</em></mark>;<Pointer label="CodeFlow" /></>,
+        '  return limit;',
+        '}',
+        '',
+        <><b>const</b> limit = <i>getLimit</i>(config);</>
+      ].map((line, index) => (
+        <span className="editor-line" key={index}><span aria-hidden="true">{index + 1}</span>{line}</span>
+      ))}</code></pre>
+
       <div className="sample-feedback" aria-live="polite">
         <strong>
           <Stars01 size={20} />
