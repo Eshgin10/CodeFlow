@@ -1,3 +1,4 @@
+import { Infinity as InfinityIcon } from '@untitledui/icons'
 import './PlanStats.css'
 
 export default function PlanStats() {
@@ -22,9 +23,7 @@ export default function PlanStats() {
           <div>
             <dt>Unlimited completions on Growth</dt>
             <dd aria-hidden="true">
-              <svg width="90" height="48" viewBox="0 0 90 48" fill="none" stroke="currentColor" strokeWidth="6">
-                <path d="M45 24C35 10 30 5 22 5a19 19 0 0 0 0 38c8 0 13-5 23-19C55 10 60 5 68 5a19 19 0 0 1 0 38c-8 0-13-5-23-19Z"/>
-              </svg>
+              <InfinityIcon size={90} />
             </dd>
           </div>
         </dl>

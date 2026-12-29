@@ -1,3 +1,4 @@
+import { Terminal, File02, Brackets, Hash02, Check, AlertCircle } from '@untitledui/icons'
 import './LayoutBuilder.css'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 
@@ -14,10 +15,7 @@ function Suggestion() {
           <svg viewBox="0 0 24 24"><use href={import.meta.env.BASE_URL + 'stack.svg#' + icon} /></svg>
         </span>)}
       </div>
-      <svg className="cf-terminal" viewBox="0 0 64 64" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 21l10 10-10 10m15 1h16"/>
-        <path fill="white" stroke="none" d="M42 11Q43 23 54 24Q43 25 42 36Q41 25 30 24Q41 23 42 11"/>
-      </svg>
+      <Terminal className="cf-terminal" size={78} />
     </div>
   )
 }
@@ -48,7 +46,7 @@ function Documentation() {
           ) : (
             <g>
               <circle r="23" fill={color} fillOpacity=".12" stroke={color} strokeOpacity=".36"/>
-              <text fill={color} textAnchor="middle" y="6" fontSize="18" fontWeight="700">{name}</text>
+              {name === '{}' ? <Brackets x="-12" y="-12" size={24} color={color} /> : <Hash02 x="-12" y="-12" size={24} color={color} />}
             </g>
           )}
         </g>
@@ -61,8 +59,7 @@ function Documentation() {
           <circle cx="-71" r="3" fill="#5795ff"/>
         </g>
         <circle r="34" fill="#276bff"/>
-        <path stroke="white" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round"
-          d="M-12 -16H4L13 -7V16H-12Z M4 -16V-7H13 M-6 -1H6 M-6 5H3"/>
+        <File02 x="-18" y="-18" size={36} color="white" />
       </g>
     </svg>
   )
@@ -73,7 +70,7 @@ function Debugging() {
     <div className="cf-issues">
       {['Missing null check', 'Unused import', 'Async timeout', 'Invalid return type'].map((issue,i) =>
         <div key={issue}>
-          <span>{i === 2 ? '!' : '✓'}</span>
+          <span>{i === 2 ? <AlertCircle size={16} /> : <Check size={16} />}</span>
           <div>{issue}<small>{['user.ts:42','index.ts:8','api.ts:26','cart.ts:91'][i]}</small></div>
           <b>{i === 2 ? 'Tracing' : 'Fixed'}</b>
         </div>

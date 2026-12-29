@@ -277,14 +277,7 @@
   box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
 }
 
-.pricing-btn-icon {
-  width: 16px;
-  height: 16px;
-  margin-left: 0.5rem;
-  filter: brightness(0) invert(1);
-  vertical-align: middle;
-}
-
+.pricing-btn-icon,
 .pricing-phone-icon {
   width: 16px;
   height: 16px;

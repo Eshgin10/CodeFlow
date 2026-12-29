@@ -1,3 +1,4 @@
+import { Code02, Menu05, XClose, ArrowRight, Terminal, Stars01, Send01, Cursor03 } from '@untitledui/icons'
 import { useEffect, useRef, useState } from 'react'
 import './Hero.css'
 
@@ -26,16 +27,12 @@ export default function Hero() {
           }
         }}>
           <a className="hero-brand" href="#home" onClick={close}>
-            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M10 8L2 16l8 8m12-16 8 8-8 8M19 4l-6 24"/>
-            </svg>
+            <Code02 size={30} />
             CodeFlow
           </a>
           <button type="button" ref={toggle} className="hero-menu-toggle" onClick={() => setOpen(!open)}
             aria-expanded={open} aria-controls="hero-navigation" aria-label="Toggle navigation">
-            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d={open ? 'M5 5L19 19M5 19L19 5' : 'M2 8H22M2 16H22'} />
-            </svg>
+            {open ? <XClose size={22} /> : <Menu05 size={22} />}
           </button>
           <nav id="hero-navigation" className={'hero-menu' + (open ? ' open' : '')} onClick={close}>
             <a href="#features">Features</a>
@@ -52,22 +49,22 @@ export default function Hero() {
           <p>Debug, refactor, and document your work with an assistant that understands your codebase.</p>
           <div className="hero-actions">
             <a href="#features">Explore features</a>
-            <a href="#pricing">Get started <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M2 10H17M11 4L17 10L11 16"/></svg></a>
+            <a href="#pricing">Get started <ArrowRight size={16} /></a>
           </div>
         </div>
         <div className="hero-prompts">
           <a href="#debugging">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 5l7 7-7 7m9-1h9"/></svg>
+            <Terminal size={18} />
             Find this bug
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3Q10 13 1 13Q10 13 10 23Q11 13 20 13Q11 13 10 3M19 0Q19 5 14 5Q19 5 19 10Q19 5 24 5Q19 5 19 0"/></svg>
+            <Stars01 size={18} />
           </a>
           <a href="#review">Review my changes
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M2 10L22 2L14 22L10 14Z M10 14L22 2"/></svg>
+            <Send01 size={18} />
           </a>
         </div>
         <span className="hero-cursor" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2L22 11L13 14L10 23Z"/></svg>
-          <span>✦ CodeFlow AI</span>
+          <Cursor03 size={23} />
+          <span><Stars01 size={15} /> CodeFlow AI</span>
         </span>
       </div>
       <div className="hero-stack">

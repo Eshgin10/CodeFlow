@@ -50,6 +50,9 @@
 }
 .cf-tiles svg { width: 48%; fill: #a7bcdf; opacity: .46; }
 .cf-terminal {
+  height: auto;
+  padding: 3%;
+  color: white;
   position: relative;
   width: clamp(56px,6vw,78px);
   border-radius: 24%;
@@ -83,7 +86,7 @@
   color: var(--status); background: color-mix(in srgb,var(--status) 10%,transparent);
   border-radius: 8px; padding: 4px 8px; font-weight: 500;
 }
-.cf-issues span { width: 28px; text-align: center; border-radius: 50%; }
+.cf-issues span { display:grid; place-items:center; padding:6px; width: 28px; text-align: center; border-radius: 50%; }
 .cf-issues b { margin-left: auto; font-size: 12px; }
 .cf-report {
   background: linear-gradient(130deg,#203f76,#162f5a);

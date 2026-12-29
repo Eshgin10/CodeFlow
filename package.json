@@ -13,6 +13,7 @@
     "deploy": "gh-pages -d dist -o codeflow"
   },
   "dependencies": {
+    "@untitledui/icons": "^0.0.23",
     "ogl": "^1.0.11",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

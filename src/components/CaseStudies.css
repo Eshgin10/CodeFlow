@@ -88,7 +88,7 @@
   border-radius:12px;
   box-shadow:0 0 0 24px #ffffff18,0 0 0 56px #ffffff18,0 0 0 92px #ffffff18;
 }
-.case-review span { color:#9fd7ff; margin-right:6px; }
+.case-review svg { vertical-align:middle; color:#9fd7ff; margin-right:6px; }
 .case-keys { display:flex; gap:10px; transform:rotate(6deg); }
 .case-keys span {
   display:grid;
@@ -114,7 +114,7 @@
 }
 .case-dialog::backdrop { background:#061c49aa; backdrop-filter:blur(5px); }
 .case-dialog form { float:right; }
-.case-dialog button { border:0; border-radius:50%; cursor:pointer; color:#1648ae; background:#e9f1ff; width:36px; height:36px; font-size:24px; }
+.case-dialog button { display:grid; place-items:center; border:0; border-radius:50%; cursor:pointer; color:#1648ae; background:#e9f1ff; width:36px; height:36px; font-size:24px; }
 .case-dialog h3 { margin:14px 0; font-size:28px; line-height:1.1; }
 .case-dialog h4 { margin:18px 0 4px; }
 .case-dialog p { color:#435579; font-size:15px; }

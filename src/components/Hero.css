@@ -101,8 +101,8 @@
   color:#205de3;
   transform: rotate(7deg);
 }
-.hero-cursor svg { position:absolute; top:-18px; left:-23px; }
-.hero-cursor span { display:block; font-size:13px; font-weight:600; color:white; padding:5px 15px; background:#205de3; border-radius:24px; }
+.hero-cursor > svg { position:absolute; top:-18px; left:-23px; }
+.hero-cursor span { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:white; padding:5px 15px; background:#205de3; border-radius:24px; }
 .hero-stack { padding: clamp(54px,8vh,94px) 18px 34px; }
 .hero-stack p { font-size:15px; color:#4c638a; }
 .hero-stack ul { display:flex; flex-wrap:wrap; justify-content:center; gap:24px clamp(32px,5.6vw,92px); margin:30px auto 0; }

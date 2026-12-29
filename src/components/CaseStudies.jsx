@@ -1,3 +1,4 @@
+import { Check, Command, CornerDownLeft, ArrowRight, XClose } from '@untitledui/icons'
 import { useRef, useState } from 'react'
 import mist from '../assets/mist.webp'
 import wave from '../assets/wave.webp'
@@ -21,7 +22,7 @@ const examples = [
     image: wave,
     title: 'A safer code review',
     summary: 'Catch a race between two search requests.',
-    art: <span className="case-review"><span>✓</span> Review complete</span>,
+    art: <span className="case-review"><Check size={17} /> Review complete</span>,
     problem: 'A search for “blue” sometimes shows results for “bl”. Two requests are in flight, and the older one can finish last.',
     approach: 'During review, CodeFlow points out that both responses update the same list. Assign each query an ID and only display results for the latest one.',
     change: 'Simulate a slow first request and a fast second request. The late response now leaves the newer results on screen.',
@@ -31,7 +32,7 @@ const examples = [
     image: peak,
     title: 'API docs in sync',
     summary: 'Fix an outdated TypeScript example.',
-    art: <span className="case-keys"><span>⌘</span><span>↵</span></span>,
+    art: <span className="case-keys"><span><Command size={30} /></span><span><CornerDownLeft size={30} /></span></span>,
     problem: 'A release changes the upload function to take an options object. The quickstart still passes a boolean, so its example fails to compile.',
     approach: 'Compare the exported TypeScript signature with the example in the guide. CodeFlow suggests replacing the boolean with a named option.',
     change: 'Run the revised snippet through the type checker alongside the source. It now matches the public API, and future mismatches can fail the build.',
@@ -56,14 +57,14 @@ export default function CaseStudies() {
               <span className="case-art" aria-hidden="true">{item.art}</span>
               <span className="case-caption"><strong>{item.title}</strong>{item.summary}</span>
               {index < examples.length - 1 && <span className="case-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                <ArrowRight size={19} />
               </span>}
             </button>
           ))}
         </div>
       </div>
       <dialog className="case-dialog" ref={panel} aria-labelledby="case-name">
-        <form method="dialog"><button aria-label="Close case study">×</button></form>
+        <form method="dialog"><button aria-label="Close case study"><XClose size={20} /></button></form>
         <small>Example project 0{selected + 1} / 03</small>
         <h3 id="case-name">{study.title}</h3>
         <p>{study.problem}</p>

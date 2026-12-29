@@ -32,25 +32,6 @@ function route() {
   }
 }
 
-function overContent(x, y, size) {
-  const radius = size * .29
-  for (const [dx,dy] of [[0,0],[-1,-1],[1,-1],[-1,1],[1,1]]) {
-    const el = document.elementFromPoint(x + dx * radius, y + dy * radius)
-    if (el?.closest('a,button,input,.hero-proof-badge')) return true
-    if (dx === 0 && el) {
-      const range = document.createRange()
-      for (const child of el.childNodes) {
-        if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) continue
-        range.selectNodeContents(child)
-        for (const rect of range.getClientRects()) {
-          if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return true
-        }
-      }
-    }
-  }
-  return false
-}
-
 export default function Guide() {
   const ref = useRef(null)
   useEffect(() => {
@@ -63,7 +44,7 @@ export default function Guide() {
     document.querySelectorAll('.App > section,.guide-slot').forEach(section => observer.observe(section))
     window.addEventListener('resize', measure)
 
-    let progress = window.scrollY, time = 0, lastCheck = -Infinity
+    let progress = window.scrollY, time = 0
     function tick(now) {
       const dt = Math.max(.001, Math.min(.08, (now - (lastTime ?? now)) / 1000))
       time += dt
@@ -71,10 +52,6 @@ export default function Guide() {
       const [x,y,size,greeting,stop] = path(progress, time)
       const target = Math.max(-1, Math.min(1, (x - (previousX ?? x)) / (dt * window.innerWidth * .28)))
       speed = mix(speed, target, 1 - Math.exp(-dt * 8))
-      if (now - lastCheck > 70) {
-        el.classList.toggle('passing', overContent(x, y, size))
-        lastCheck = now
-      }
       previousX = x
       lastTime = now
       el.style.transform = `translate3d(${x-110}px,${y-110}px,0) scale(${size/220})`
